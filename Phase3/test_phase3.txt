@@ -1,0 +1,76 @@
+class MathHelper {
+    int factor = 10;
+
+    public int scale(int x, float multiplier) {
+        int factor = 2; // Shadows class field 'factor' cleanly
+        float scaled = x * multiplier + factor;
+        return x * factor;
+    }
+}
+
+class MainApp {
+    public static void main() {
+        int count = 5;
+        float rate = 2.5;
+        float widened = count; // int widens to float cleanly
+        char grade = 'A';
+        String title = "Mini Java";
+        boolean active = true;
+
+        int[] arr = new int[4];
+        arr[0] = count + 3;
+
+        MathHelper helper = new MathHelper();
+        int res = helper.scale(arr[0], count); // int widens to float parameter
+
+        for (int i = 0; i < 4; i = i + 1) {
+            res = res + i;
+        }
+
+        if (active == true) {
+            while (count > 0) {
+                count = count - 1;
+            }
+        }
+        return;
+    }
+}
+
+class SemanticErrorDemo {
+    int dupField = 1;
+    int dupField = 2; // Redeclaration in class scope
+
+    public int badMethod(int p) {
+        int p = 10;              // Redeclaration of parameter in same scope
+        int narrow = 3.14;       // Type mismatch: float -> int
+        boolean flag = 5 + 2;    // Type mismatch: int -> boolean
+        int badMath = "hi" + 1;  // Invalid operand for '+'
+
+        if (123) {               // Non-boolean condition in 'if'
+            narrow = 1;
+        }
+
+        while ("yes") {          // Non-boolean condition in 'while'
+            narrow = 2;
+        }
+
+        for (int k = 0; k; k = k + 1) { // Non-boolean condition in 'for'
+            int insideLoop = k;
+        }
+        int leaked = k;          // Scope violation: 'k' out of scope
+
+        int[] nums = new int[3];
+        int badIdx = nums[1.5];  // Array index must be int
+
+        int ghost = undeclaredVar + 1; // Undeclared variable
+
+        MathHelper h = new MathHelper();
+        int wrongArgs = h.scale(1);    // Wrong argument count
+
+        return "notAnInt";       // Return type mismatch
+    }
+
+    public void badVoid() {
+        return 42;               // Void method returning a value
+    }
+}
