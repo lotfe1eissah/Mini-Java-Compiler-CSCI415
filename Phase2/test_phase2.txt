@@ -1,0 +1,50 @@
+class Calculator {
+    int baseValue = 10;
+    float taxRate = 0.15;
+
+    public int compute(int a, int b) {
+        int result = (a + b) * 2 - a / 2 % 3;
+        boolean flag = !false;
+        if (result >= 10)
+            if (flag == true)
+                result = result + 1;
+            else
+                result = result - 1;
+        return result;
+    }
+
+    public static void main() {
+        int count = 5;
+        float rate = 85.5;
+        char letter = 'A';
+        String message = "Processing...";
+        int[] numbers = new int[5];
+        numbers[0] = -count + 10;
+
+        Calculator calc = new Calculator();
+        int total = calc.compute(numbers[0], 4);
+
+        while (count > 0) {
+            count = count - 1;
+        }
+
+        for (int i = 0; i < 5; i = i + 1) {
+            total = total + i;
+        }
+
+        return;
+    }
+}
+
+class SyntaxErrorRecoveryDemo {
+    public static void testRecovery() {
+        int a = 10          // Missing semicolon
+        int b = (5 + 3;     // Missing closing parenthesis
+        int c = + 7;        // Unexpected operator / missing operand
+        if (a > 0 {         // Missing ')' before '{'
+            b = 20;
+        }
+        int recovered = 99;
+        return;
+    }
+}
